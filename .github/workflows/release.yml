@@ -105,6 +105,9 @@ jobs:
           - platform: 'macos-latest'
             os_name: 'macOS'
             args: '--target universal-apple-darwin'
+          - platform: 'ubuntu-22.04'
+            os_name: 'Linux'
+            args: ''
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -119,6 +122,12 @@ jobs:
         with:
           node-version: lts/*
           cache: 'pnpm'
+
+      - name: install linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
 
       - name: install rust stable
         uses: dtolnay/rust-toolchain@stable
